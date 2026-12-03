@@ -14,10 +14,15 @@ WeatherCondition.__index = WeatherCondition
 WeatherCondition.__type = "WeatherCondition"
 WeatherCondition.__class = "WeatherCondition"
 
-function WeatherCondition.new(element_id)
+WeatherCondition.Tier = T{}
+WeatherCondition.Tier.Single = "Single"
+WeatherCondition.Tier.Double = "Double"
+WeatherCondition.Tier.Any = "Any"
+
+function WeatherCondition.new(element_id, weather_intensity)
     local self = setmetatable(Condition.new(), WeatherCondition)
     self.element_id = element_id or 15
-    self.weather_intensity = weather_intensity or "Either"
+    self.weather_intensity = weather_intensity or WeatherCondition.Tier.Any
     return self
 end
 
@@ -27,9 +32,9 @@ function WeatherCondition:is_satisfied(target_index)
     local current_element_id = weather_info and weather_info.element or 15
     if self.element_id == 15 then
         return self.element_id == current_element_id
-    elseif self.weather_intensity == "High" then
+    elseif self.weather_intensity == WeatherCondition.Tier.Double then
         return current_weather_id % 2 == 1 and current_element_id == self.element_id
-    elseif self.weather_intensity == "Low" then
+    elseif self.weather_intensity == WeatherCondition.Tier.Single then
         return current_weather_id % 2 == 0 and current_element_id == self.element_id
     else
         return current_element_id == self.element_id
@@ -46,22 +51,28 @@ function WeatherCondition:get_config_items()
 
     all_element_ids:sort()
 
-    local all_weather_intensities = L{"Either", "High", "Low"}
+    local all_weather_intensities = L(WeatherCondition.Tier:keyset())
 
     return L{
         PickerConfigItem.new('element_id', self.element_id or -1, all_element_ids, function(element_id)
                 return res.elements[element_id].en
             end, "Weather"),
-        PickerConfigItem.new('weather_intensity', self.weather_intensity or all_weather_intensities[1], all_weather_intensities, nil, "Weather Intensity"),
+        PickerConfigItem.new('weather_intensity', self.weather_intensity or all_weather_intensities[1], all_weather_intensities, nil, "Tier"),
     }
 end
 
 function WeatherCondition:tostring()
-    return "Current Weather Element: ".. res.elements[self.element_id].en
+    if self.weather_intensity == WeatherCondition.Tier.Any then
+        return "Current weather is single or double ".. res.elements[self.element_id].en
+    elseif self.weather_intensity == WeatherCondition.Tier.Single then
+        return "Current weather is ".. res.elements[self.element_id].en
+    else
+        return "Current weather is double ".. res.elements[self.element_id].en
+    end
 end
 
 function WeatherCondition.description()
-    return "Current Weather Element and Intensity. High is double weather. Low is single weather. Either just checks the element."
+    return "Current weather."
 end
 
 function WeatherCondition.valid_targets()

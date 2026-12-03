@@ -28,6 +28,12 @@ function Pather.new(action_queue, path_dir, follower, puller)
 end
 
 function Pather:destroy()
+    local path_target = self.path_target
+    self.path_target = nil
+    if path_target then
+        path_target:destroy()
+    end
+
     Role.destroy(self)
 
     self.dispose_bag:destroy()
