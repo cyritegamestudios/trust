@@ -27,14 +27,11 @@ end
 
 function DayCondition:get_config_items()
     local all_day_ids = L{}
-    for i = 1, #res.days do
-        if res.days[i] then
-            all_day_ids:append(res.days[i].en)
-        end
+    for id, day in pairs(res.days) do
+        all_day_ids:append(id)
     end
     all_day_ids:sort()
-    all_day_ids = all_day_ids:map(function(day_name) return res.days:with('en', day_name).id  end)
-
+    
     return L{
         PickerConfigItem.new('day_id', self.day_id or windower.ffxi.get_info().day, all_day_ids, function(day_id)
                 return res.days[day_id].en
