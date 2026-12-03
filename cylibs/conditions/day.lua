@@ -14,7 +14,7 @@ DayCondition.__index = DayCondition
 DayCondition.__type = "DayCondition"
 DayCondition.__class = "DayCondition"
 
-function DayCondition.new(day_ids)
+function DayCondition.new(day_id)
     local self = setmetatable(Condition.new(), DayCondition)
     self.day_id = day_id or windower.ffxi.get_info().day
     return self
@@ -40,11 +40,11 @@ function DayCondition:get_config_items()
 end
 
 function DayCondition:tostring()
-    return "Current Day: "..localization_util.commas(L(self.day_ids):map(function(day_id) return res.days[day_id].en end))
+    return "Current Day is ".. res.days[self.day_id].en
 end
 
 function DayCondition.description()
-    return "Current Day."
+    return "Current day."
 end
 
 function DayCondition.valid_targets()
@@ -52,7 +52,7 @@ function DayCondition.valid_targets()
 end
 
 function DayCondition:serialize()
-    return "DayCondition.new(" .. serializer_util.serialize_args(self.day_ids) .. ")"
+    return "DayCondition.new(" .. serializer_util.serialize_args(self.day_id) .. ")"
 end
 
 return DayCondition
