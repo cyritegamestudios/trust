@@ -157,6 +157,8 @@ function Condition.defaultSerializableConditionClasses()
         PartyHppRangeCondition.__class,
         SkillchainAbilityCondition.__class,
         PartyMemberCountCondition.__class,
+        DayCondition.__class,
+        WeatherCondition.__class,
     }
 end
 

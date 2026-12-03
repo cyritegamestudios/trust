@@ -278,6 +278,8 @@ function GambitConditionSettingsMenuItem:getEditableConditionClasses()
         [MaxDistanceCondition.__type] = "max_distance",
         [HasBuffCondition.__type] = "has_buff_condition",
         [ZoneCondition.__type] = "zone",
+        [DayCondition.__type] = "day",
+        [WeatherCondition.__type] = "weather",
         [MainJobCondition.__type] = "main_job",
         [SubJobCondition.__type] = "sub_job",
         [JobCondition.__type] = "job",
