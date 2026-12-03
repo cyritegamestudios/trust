@@ -49,6 +49,9 @@ function Follower.new(action_queue, follow_distance, addon_settings, state_var)
 end
 
 function Follower:destroy()
+    self.follow_target_dispose_bag:destroy()
+    self.follow_target = nil
+
     Role.destroy(self)
 
     if self.action_events then
