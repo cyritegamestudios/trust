@@ -4,7 +4,6 @@ return {
         ["autounloadondeathmode"]="Auto",
         ["autodispelmode"]="Auto",
         ["maintrustsettingsmode"]="Default",
-        ["autosilencemode"]="Off",
         ["autoraisemode"]="Off",
         ["autodebuffmode"]="Auto",
         ["autoaftermathmode"]="Off",

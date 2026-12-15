@@ -6,7 +6,6 @@ return {
         ["autoraisemode"]="Off",
         ["autobuffmode"]="Off",
         ["autodebuffmode"]="Off",
-        ["autosilencemode"]="Off",
         ["autopullmode"]="Off",
         ["autohealmode"]="Emergency",
         ["autoskillchainmode"]="Off",

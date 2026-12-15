@@ -37,7 +37,7 @@ function BlueMage:get_spells(filter)
 
     return self.spell_list:getKnownSpellIds():filter(function(spell_id)
         local spell = res.spells[spell_id]
-        if spell.blu_points then
+        if (spell.blu_points or 0) > 0 then
             local equipped_spell_ids = self:get_equipped_spells()
             if not equipped_spell_ids:contains(spell.id) then
                 return false

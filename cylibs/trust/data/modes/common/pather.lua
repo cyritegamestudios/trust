@@ -9,7 +9,6 @@ return {
         ["autosongmode"]="Off",
         ["autodebuffmode"]="Off",
         ["autofacemobmode"]="Off",
-        ["autosilencemode"]="Off",
         ["autohealmode"]="Emergency",
         ["autoskillchainmode"]="Off",
         ["combatmode"]="Off",

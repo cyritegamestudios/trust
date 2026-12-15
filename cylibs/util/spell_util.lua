@@ -79,14 +79,11 @@ end
 -- @treturn Boolean True if the player knows the given spell
 function spell_util.knows_spell(spell_id, known_spells)
     known_spells = known_spells or windower.ffxi.get_spells()
-    -- Check if spell_id exists
     local spell = res.spells[spell_id]
-    -- Check get_spells to get a list of all known spells, true if known, false or nil if not known
     local spell_known = known_spells[spell_id] or spells_whitelist:contains(spell_util.spell_name(spell_id))
-    -- If both are true, check if player can cast
     if spell and spell_known then
         if spell.type == 'BlueMagic' then
-            if spell.blu_points ~= nil then
+            if (spell.blu_points or 0) > 0 then
                 local player = windower.ffxi.get_player()
                 local equipped_spells
                 if player.main_job_id == 16 then
