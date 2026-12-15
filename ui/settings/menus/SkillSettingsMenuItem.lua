@@ -18,8 +18,11 @@ function SkillSettingsMenuItem.new(weaponSkillSettings, skillSettings)
     local defaultAbility = allAbilities:lastWhere(function(a)
         return not a:is_aoe()
     end)
-    if skillSettings:get_default_ability() then
-        defaultAbility = skillSettings:get_default_ability()
+    local savedDefaultAbility = skillSettings:get_default_ability()
+    if savedDefaultAbility then
+        defaultAbility = allAbilities:firstWhere(function(ability)
+            return ability:get_name() == savedDefaultAbility:get_name()
+        end) or defaultAbility
     end
 
     self.newSkillSettings = {
@@ -53,14 +56,16 @@ function SkillSettingsMenuItem.new(weaponSkillSettings, skillSettings)
 
         local configItems = L{
             PickerConfigItem.new('DefaultAbility', self.newSkillSettings.DefaultAbility, allAbilities, function(ability)
-                return ability:get_localized_name()
+                return ability and ability:get_localized_name() or 'None'
             end, 'Spam Ability'),
             blacklistConfigItem,
         }
 
         local skillEditor = ConfigEditor.new(weaponSkillSettings, self.newSkillSettings, configItems, nil, nil, showMenu)
         skillEditor:onConfigChanged():addAction(function(newSettings, oldSettings)
-            skillSettings:set_default_ability(newSettings.DefaultAbility:get_name())
+            if newSettings.DefaultAbility then
+                skillSettings:set_default_ability(newSettings.DefaultAbility:get_name())
+            end
             skillSettings.blacklist = newSettings.Blacklist
 
             weaponSkillSettings:saveSettings(true)

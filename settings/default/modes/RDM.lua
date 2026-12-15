@@ -5,7 +5,6 @@ return {
         ["autodispelmode"]="Auto",
         ["automagicburstmode"]="Off",
         ["autonukemode"]="Off",
-        ["autosilencemode"]="Auto",
         ["autoraisemode"]="Off",
         ["autoaftermathmode"]="Off",
         ["autodebuffmode"]="Auto",

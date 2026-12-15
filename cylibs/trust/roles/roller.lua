@@ -67,7 +67,7 @@ local Roller = setmetatable({}, {__index = Gambiter })
 Roller.__index = Roller
 
 state.AutoRollMode = M{['description'] = 'Use Phantom Roll', 'Auto', 'Off'}
-state.AutoRollMode:set_description('Auto', "Automatically roll until an 11 or lucky roll.")
+state.AutoRollMode:set_description('Auto', "Automatically roll until XI or a lucky number (XI only during an XI streak).")
 
 function Roller:on_rolls_changed()
     return self.rolls_changed
@@ -228,10 +228,12 @@ function Roller:set_roll_settings(roll_settings)
             rollGambits:append(Gambit.new(GambitTarget.TargetType.Self, L{
                 GambitCondition.new(IsRollingCondition.new(roll:get_roll_name()), GambitTarget.TargetType.Self),
                 GambitCondition.new(HasBuffsCondition.new(L{ roll:get_roll_name(), 'Double-Up Chance' }, 2), GambitTarget.TargetType.Self),
-                GambitCondition.new(NotCondition.new(L{ HasRollCondition.new(roll:get_roll_name(), self.job:get_lucky_roll(roll:get_roll_name()), Condition.Operator.Equals)}), GambitTarget.TargetType.Self),
                 GambitCondition.new(NotCondition.new(L{ HasRollCondition.new(roll:get_roll_name(), 11, Condition.Operator.Equals)}), GambitTarget.TargetType.Self),
                 GambitCondition.new(ConditionalCondition.new(L{
-                    HasRollCondition.new(roll:get_roll_name(), self.max_double_up_num, Condition.Operator.LessThanOrEqualTo),
+                    ConditionalCondition.new(L{
+                        NotCondition.new(L{ HasRollCondition.new(roll:get_roll_name(), self.job:get_lucky_roll(roll:get_roll_name()), Condition.Operator.Equals) }),
+                        HasRollCondition.new(roll:get_roll_name(), self.max_double_up_num, Condition.Operator.LessThanOrEqualTo),
+                    }, Condition.LogicalOperator.And),
                     HasRollCondition.new(rolls:firstWhere(function(r) return r:get_roll_name() ~= roll:get_roll_name() end):get_roll_name(), 11, Condition.Operator.Equals),
                 }, Condition.LogicalOperator.Or), GambitTarget.TargetType.Self),
             }, JobAbility.new('Double-Up'), GambitTarget.TargetType.Self))

@@ -12,7 +12,6 @@ return {
         ["weaponskillsettingsmode"]="Default",
         ["autosongmode"]="Auto",
         ["autounloadondeathmode"]="Auto",
-        ["autosilencemode"]="Off",
         ["autohealmode"]="Off",
         ["autodetectauramode"]="Off",
         ["skillchainassistantmode"]="Auto",

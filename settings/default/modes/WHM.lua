@@ -15,7 +15,6 @@ return {
         ["autodetectauramode"]="Auto",
         ["autohealmode"]="Auto",
         ["autostatusremovalmode"]="Auto",
-        ["autosilencemode"]="Off",
         ["autoaftermathmode"]="Off",
         ["engagemode"]="None",
         ["combatmode"]="Off",

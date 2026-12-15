@@ -30,11 +30,12 @@ end
 -------
 -- Returns the list of skillchain abilities included in this settings. Omits abilities on the blacklist but does
 -- not check conditions for whether an ability can be performed.
+-- @tparam boolean include_blacklist Include blacklisted moves for editing settings
 -- @treturn list A list of SkillchainAbility
-function ReadyMoveSkillSettings:get_abilities()
+function ReadyMoveSkillSettings:get_abilities(include_blacklist)
     local ready_moves = self.all_ready_moves:filter(
             function(ready_move)
-                return not self.blacklist:contains(ready_move.en) and job_util.knows_job_ability(ready_move.id)
+                return (include_blacklist or not self.blacklist:contains(ready_move.en)) and job_util.knows_job_ability(ready_move.id)
             end):map(
             function(ready_move)
                 return self:get_ability(ready_move.en)

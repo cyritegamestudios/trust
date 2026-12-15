@@ -17,7 +17,6 @@ return {
         ["autofoodmode"] = "Auto",
         ["autopullmode"]="Off",
         ["autorestoremanamode"] = "Auto",
-        ["autosilencemode"] = "Off",
         ["autoskillchainmode"] = "Auto",
         ["autotargetmode"] = "Off",
         ["autotrustsmode"] = "Off",

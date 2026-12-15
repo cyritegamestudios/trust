@@ -6,7 +6,6 @@ return {
         ["subtrustsettingsmode"]="Default",
         ["autofollowmode"]="Always",
         ["autobuffmode"]="Auto",
-        ["autosilencemode"]="Off",
         ["autoaftermathmode"]="Off",
         ["autoskillchainmode"]="Off",
         ["automagicburstmode"]="Auto",

@@ -92,7 +92,6 @@ See [Windower Commands](https://github.com/cyritegamestudios/trust/wiki/Commands
   * [AutoBuffMode](https://github.com/cyritegamestudios/trust/wiki/AutoBuffMode)
   * [AutoFaceMobMode](https://github.com/cyritegamestudios/trust/wiki/AutoFaceMobMode)
   * [AutoDebuffMode](https://github.com/cyritegamestudios/trust/wiki/AutoDebuffMode)
-  * [AutoSilenceMode](https://github.com/cyritegamestudios/trust/wiki/AutoSilenceMode)
   * [AutoSleepMode](https://github.com/cyritegamestudios/trust/wiki/AutoSleepMode)
   * [AutoDispelMode](https://github.com/cyritegamestudios/trust/wiki/AutoDispelMode)
   * [AutoEnableMode](https://github.com/cyritegamestudios/trust/wiki/AutoEnableMode)
