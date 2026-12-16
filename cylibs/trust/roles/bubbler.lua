@@ -84,11 +84,24 @@ function Bubbler:set_geomancy_settings(geomancy_settings)
         local geocolure = Spell.new(geomancy_settings.Geo:get_name(), L{ 'Blaze of Glory' })
         geocolure:set_requires_all_job_abilities(false)
 
-        gambit_settings.Gambits = gambit_settings.Gambits + L{
+        gambit_settings.Gambits:append(
             Gambit.new(GambitTarget.TargetType.Self, L{
                 GambitCondition.new(HasPetCondition.new(), GambitTarget.TargetType.Self),
                 GambitCondition.new(PetDistanceCondition.new(geomancy_settings.FullCircleDistance or 6, Condition.Operator.GreaterThan), GambitTarget.TargetType.Enemy),
-            }, JobAbility.new('Full Circle'), Condition.TargetType.Self),
+            }, JobAbility.new('Full Circle'), Condition.TargetType.Self)
+        )
+
+        if geomancy_settings.BlazeOfGlory then
+            gambit_settings.Gambits:append(
+                Gambit.new(GambitTarget.TargetType.Enemy, L{
+                    GambitCondition.new(NotCondition.new(L{ HasPetCondition.new() }), GambitTarget.TargetType.Self),
+                    GambitCondition.new(PartyClaimedCondition.new(true), GambitTarget.TargetType.Enemy),
+                    GambitCondition.new(NotCondition.new(L{ HasBuffCondition.new('Bolster') }), GambitTarget.TargetType.Self),
+                }, geocolure, Condition.TargetType.Self)
+            )
+        end
+
+        gambit_settings.Gambits = gambit_settings.Gambits + L{
             Gambit.new(GambitTarget.TargetType.Enemy, L{
                 GambitCondition.new(NotCondition.new(L{ HasPetCondition.new() }), GambitTarget.TargetType.Self),
                 GambitCondition.new(PartyClaimedCondition.new(true), GambitTarget.TargetType.Enemy),
@@ -100,16 +113,6 @@ function Bubbler:set_geomancy_settings(geomancy_settings)
                 GambitCondition.new(HasBuffCondition.new('Bolster'), GambitTarget.TargetType.Self),
             }, Spell.new(geomancy_settings.Geo:get_name()), Condition.TargetType.Self),
         }
-
-        if geomancy_settings.BlazeOfGlory then
-            gambit_settings.Gambits:append(
-                Gambit.new(GambitTarget.TargetType.Enemy, L{
-                    GambitCondition.new(NotCondition.new(L{ HasPetCondition.new() }), GambitTarget.TargetType.Self),
-                    GambitCondition.new(PartyClaimedCondition.new(true), GambitTarget.TargetType.Enemy),
-                    GambitCondition.new(NotCondition.new(L{ HasBuffCondition.new('Bolster') }), GambitTarget.TargetType.Self),
-                }, geocolure, Condition.TargetType.Self)
-            )
-        end
     else
         local geocolure = Spell.new(geomancy_settings.Geo:get_name(), L{ 'Blaze of Glory' }, L{}, geomancy_settings.Geo:get_target())
         geocolure:set_requires_all_job_abilities(false)
@@ -121,21 +124,12 @@ function Bubbler:set_geomancy_settings(geomancy_settings)
             target_type = GambitTarget.TargetType.Ally
         end
 
-        gambit_settings.Gambits = gambit_settings.Gambits + L{
+        gambit_settings.Gambits:append(
             Gambit.new(GambitTarget.TargetType.Self, L{
                 GambitCondition.new(HasPetCondition.new(), GambitTarget.TargetType.Self),
                 GambitCondition.new(PetDistanceCondition.new(6, Condition.Operator.GreaterThan), target_type),
-            }, JobAbility.new('Full Circle'), Condition.TargetType.Self),
-
-            Gambit.new(GambitTarget.TargetType.Self, L{
-                GambitCondition.new(NotCondition.new(L{ HasPetCondition.new() }), GambitTarget.TargetType.Self),
-                GambitCondition.new(NotCondition.new(L{ HasBuffCondition.new('Bolster') }), GambitTarget.TargetType.Self),
-            }, Spell.new(geomancy_settings.Geo:get_name(), L{}, L{}, geomancy_settings.Geo:get_target()), Condition.TargetType.Self),
-            Gambit.new(GambitTarget.TargetType.Self, L{
-                GambitCondition.new(NotCondition.new(L{ HasPetCondition.new() }), GambitTarget.TargetType.Self),
-                GambitCondition.new(HasBuffCondition.new('Bolster'), GambitTarget.TargetType.Self),
-            }, Spell.new(geomancy_settings.Geo:get_name(), L{}, L{}, geomancy_settings.Geo:get_target()), Condition.TargetType.Self),
-        }
+            }, JobAbility.new('Full Circle'), Condition.TargetType.Self)
+        )
 
         if geomancy_settings.BlazeOfGlory then
             gambit_settings.Gambits:append(
@@ -145,6 +139,17 @@ function Bubbler:set_geomancy_settings(geomancy_settings)
                 }, geocolure, Condition.TargetType.Self)
             )
         end
+
+        gambit_settings.Gambits = gambit_settings.Gambits + L{
+            Gambit.new(GambitTarget.TargetType.Self, L{
+                GambitCondition.new(NotCondition.new(L{ HasPetCondition.new() }), GambitTarget.TargetType.Self),
+                GambitCondition.new(NotCondition.new(L{ HasBuffCondition.new('Bolster') }), GambitTarget.TargetType.Self),
+            }, Spell.new(geomancy_settings.Geo:get_name(), L{}, L{}, geomancy_settings.Geo:get_target()), Condition.TargetType.Self),
+            Gambit.new(GambitTarget.TargetType.Self, L{
+                GambitCondition.new(NotCondition.new(L{ HasPetCondition.new() }), GambitTarget.TargetType.Self),
+                GambitCondition.new(HasBuffCondition.new('Bolster'), GambitTarget.TargetType.Self),
+            }, Spell.new(geomancy_settings.Geo:get_name(), L{}, L{}, geomancy_settings.Geo:get_target()), Condition.TargetType.Self),
+        }
     end
 
     for gambit in gambit_settings.Gambits:it() do
