@@ -135,7 +135,8 @@ end
 function Healer:set_heal_settings(heal_settings)
     self.heal_settings = heal_settings
     self.include_alliance = heal_settings.IncludeAlliance == true
-    self.party_member_blacklist = heal_settings.Blacklist or L{}
+
+    heal_settings.Blacklist = self.party_member_blacklist
 
     for gambit in heal_settings.Gambits:it() do
         if gambit:getAbility().set_requires_all_job_abilities ~= nil then
@@ -186,7 +187,7 @@ function Healer:get_tracker()
 end
 
 function Healer:set_party_member_blacklist(blacklist)
-    self.heal_settings.Blacklist = blacklist or L{}
+    self.party_member_blacklist = blacklist or L{}
     self:set_heal_settings(self.heal_settings)
 end
 
