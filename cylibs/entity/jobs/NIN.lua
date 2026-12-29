@@ -70,42 +70,62 @@ end
 
 local Ninjutsu = {}
 
-Ninjutsu.Buffing = L{
-    'Tonko', 'Utsusemi', 'Monomi',
-    'Myoshu', 'Migawari', 'Gekka', 'Yain',
-    'Kakka'
+Ninjutsu.Buffing = {
+    ['Tonko']    = 'Shinobi-Tabi',
+    ['Utsusemi'] = 'Shihei',
+    ['Monomi']   = 'Sanjaku-Tenugui',
+    ['Myoshu']   = 'Kabenro',
+    ['Migawari'] = 'Mokujin',
+    ['Gekka']    = 'Ranka',
+    ['Yain']     = 'Furusumi',
+    ['Kakka']    = 'Ryuno',
 }
-Ninjutsu.Enfeebling = L{
-    'Kurayami', 'Hojo', 'Dokumori',
-    'Jubaku', 'Aisha', 'Yurin',
+
+Ninjutsu.Enfeebling = {
+    ['Kurayami'] = 'Sairui-Ran',
+    ['Hojo']     = 'Kaginawa',
+    ['Dokumori'] = 'Kodoku',
+    ['Jubaku']   = 'Jusatsu',
+    ['Aisha']    = 'Soshi',
+    ['Yurin']    = 'Jinko',
 }
-Ninjutsu.Elemental = L{
-    'Katon', 'Suiton', 'Raiton',
-    'Doton', 'Huton', 'Hyoton',
+
+Ninjutsu.Elemental = {
+    ['Katon']  = 'Uchitake',
+    ['Suiton'] = 'Mizu-Deppo',
+    ['Raiton'] = 'Hiraishin',
+    ['Doton']  = 'Makibishi',
+    ['Huton']  = 'Kawahori-Ogi',
+    ['Hyoton'] = 'Tsurara',
 }
 
 function Ninja:get_tools_for_spell(spell)
-    local match = function(list, term)
-        for el in list:it() do
-            local result = string.match(term, el)
-            if result then
-                return true
+    local spell_name = spell:get_name()
+    local find_specific_tool = function(map)
+        for prefix, tool in pairs(map) do
+            if string.match(spell_name, prefix) then
+                return tool
             end
         end
-        return false
+        return nil
     end
-    if match(Ninjutsu.Buffing, spell:get_name()) then
-        if L{'Utsusemi: Ichi', 'Utsusemi: Ni', 'Utsusemi: San'}:contains(spell:get_name()) then
-            return L{'Shihei','Shikanofuda'}
-        end
-        return L{'Shikanofuda'}
-    elseif match(Ninjutsu.Enfeebling, spell:get_name()) then
-        return L{'Chonofuda'}
-    elseif match(Ninjutsu.Elemental, spell:get_name()) then
-        return L{'Inoshishinofuda'}
-    else
-        return L{}
+
+    local buff_tool = find_specific_tool(Ninjutsu.Buffing)
+    if buff_tool then
+        return L{ buff_tool, 'Shikanofuda' }
     end
+
+    local enfeeble_tool = find_specific_tool(Ninjutsu.Enfeebling)
+    if enfeeble_tool then
+        return L{ enfeeble_tool, 'Chonofuda' }
+    end
+
+    local elemental_tool = find_specific_tool(Ninjutsu.Elemental)
+    if elemental_tool then
+        return L{ elemental_tool, 'Inoshishinofuda' }
+    end
+
+    return L{}
 end
 
 return Ninja
